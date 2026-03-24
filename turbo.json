@@ -1,0 +1,60 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalEnv": [
+    "NODE_ENV",
+    "PORT",
+    "MCP_SERVER_URL",
+    "NEXTAUTH_URL",
+    "NEXTAUTH_SECRET",
+    "KEYCLOAK_CLIENT_ID",
+    "KEYCLOAK_CLIENT_SECRET",
+    "KEYCLOAK_ISSUER_URL",
+    "KEYCLOAK_ISSUER",
+    "KEYCLOAK_AUDIENCE",
+    "REQUIRED_SCOPE",
+    "JWKS_CACHE_TTL_SECONDS",
+    "MAX_REQUEST_BODY_BYTES",
+    "MCP_RATE_LIMIT_WINDOW_SECONDS",
+    "MCP_RATE_LIMIT_MAX_REQUESTS",
+    "FUNNY_RATE_LIMIT_WINDOW_SECONDS",
+    "FUNNY_RATE_LIMIT_MAX_REQUESTS"
+  ],
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ]
+    },
+    "lint": {
+      "dependsOn": [
+        "^lint"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^test"
+      ]
+    },
+    "test:watch": {
+      "cache": false,
+      "persistent": true
+    },
+    "test:coverage": {
+      "dependsOn": [
+        "^test:coverage"
+      ]
+    }
+  }
+}

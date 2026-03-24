@@ -1,0 +1,22 @@
+{
+  "name": "@repo/mcp-server",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "bun src/main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --pool=threads",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage --pool=threads"
+  },
+  "dependencies": {
+    "@repo/core": "workspace:*",
+    "elysia": "^1.1.26",
+    "jose": "^5.9.6",
+    "redis": "^5.11.0",
+    "zod": "^3.23.8"
+  }
+}

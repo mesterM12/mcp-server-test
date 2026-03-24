@@ -1,0 +1,17 @@
+{
+  "name": "@repo/config",
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "tsconfig.node.json"
+  ],
+  "scripts": {
+    "dev": "echo \"@repo/config has no dev server\"",
+    "build": "echo \"@repo/config has no build\"",
+    "typecheck": "echo \"@repo/config has no typecheck\"",
+    "lint": "echo \"@repo/config has no lint\"",
+    "test": "echo \"@repo/config has no tests\"",
+    "test:watch": "echo \"@repo/config has no tests\"",
+    "test:coverage": "echo \"@repo/config has no tests\""
+  }
+}

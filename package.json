@@ -1,0 +1,35 @@
+{
+  "name": "bun-elysia-keycloak-mcp-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "bun@1.2.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "start": "bun run --cwd apps/mcp-server start",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:watch": "turbo run test:watch --parallel",
+    "test:coverage": "turbo run test:coverage",
+    "security:scan": "bash scripts/security-scan.sh",
+    "verify:all": "bash scripts/verify-all.sh",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down -v",
+    "docker:dev": "docker compose up --build",
+    "docker:prod": "docker compose -f docker-compose.prod.yml up --build -d",
+    "deploy:prod": "bash scripts/deploy-prod.sh",
+    "keycloak:init": "bash infra/keycloak/init-realm.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@vitest/coverage-v8": "^4.1.1",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.1"
+  }
+}

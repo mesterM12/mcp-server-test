@@ -1,0 +1,30 @@
+{
+	auto_https on
+}
+
+http://{$APP_PUBLIC_HOST:app.localhost} {
+	redir https://{$APP_PUBLIC_HOST:app.localhost}{uri} permanent
+}
+
+https://{$APP_PUBLIC_HOST:app.localhost} {
+	encode zstd gzip
+	reverse_proxy web:3333
+}
+
+http://{$MCP_PUBLIC_HOST:mcp.localhost} {
+	redir https://{$MCP_PUBLIC_HOST:mcp.localhost}{uri} permanent
+}
+
+https://{$MCP_PUBLIC_HOST:mcp.localhost} {
+	encode zstd gzip
+	reverse_proxy mcp-server:3000
+}
+
+http://{$KEYCLOAK_PUBLIC_HOST:auth.localhost} {
+	redir https://{$KEYCLOAK_PUBLIC_HOST:auth.localhost}{uri} permanent
+}
+
+https://{$KEYCLOAK_PUBLIC_HOST:auth.localhost} {
+	encode zstd gzip
+	reverse_proxy keycloak:8080
+}

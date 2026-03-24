@@ -1,0 +1,19 @@
+{
+  "name": "@repo/test-utils",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "echo \"@repo/test-utils has no dev server\"",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --pool=threads",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage --pool=threads"
+  },
+  "dependencies": {
+    "jose": "^5.9.6"
+  }
+}
